@@ -124,21 +124,21 @@ Yes. Open a saved report, choose Email to administrators under Send this report 
 
 Each recipient gets a separate full-width branded HTML email with a plain-text alternative, status counts, findings, recommended next steps, comparisons with the previous retained report, and a link back to the saved report. Usernames are partly masked. Email evidence is condensed to at most three lines and eight table rows per finding. Replies use the sender's valid email address.
 
-A retained report, manage_options permission and a valid nonce are required. To email a new report, enable history before running the inspection. After at least one message is accepted, the sender must wait one minute before sending again. Email acceptance does not guarantee delivery. Mail failures may require configuring the site's WordPress mail transport; an SMTP plugin alone cannot guarantee inbox receipt.
+You'll need administrator access and a saved report to send (turn history on before inspecting if you want to email a new one). Once at least one message is accepted, there's a one-minute wait before sending again. WordPress shows how many messages were accepted or failed, though acceptance doesn't guarantee inbox delivery. If emails don't arrive, check your site's WordPress mail setup—an SMTP plugin often helps, though it can't guarantee inbox placement on its own.
 
 = Can reports be emailed automatically every month? =
 
 Yes. Under Tools > Site Inspector, open **Monthly security email**, tick **Email a security statement every month**, choose a day (1 to 28), choose whether to send every month or only when something needs fixing or a second look, and choose all administrators or specific ones. You can add a note that goes out every month. Then choose **Save monthly email**.
 
-It is off by default. Each run inspects the site, saves the report to your history, and emails it at about 8 am site time. Emails are signed with the name of the administrator who last saved the settings, and replies go to them. Recipients are checked again before every send, so someone who is no longer an administrator is dropped. WordPress runs scheduled jobs when someone visits the site, so on a quiet site the email can arrive late; the screen warns when a run is overdue, and a server cron job for wp-cron.php fixes it. Deactivating the plugin cancels the next run; it comes back when the plugin is reactivated.
+It's off by default. Each run inspects the site, saves the report to your history, and emails it at about 8 am site time. Emails are signed with the name of the administrator who last saved the settings, and replies go to them. Recipients are checked again before every send, so someone who is no longer an administrator is dropped. WordPress runs scheduled jobs when someone visits the site, so on a quiet site the email can arrive late; the screen warns when a run is overdue, and a server cron job for wp-cron.php fixes it. Deactivating the plugin cancels the next run; it comes back when the plugin is reactivated.
 
 = Why does the PHP version check mention a security fix? =
 
-Being on a supported PHP branch is not the same as being patched. Site Inspector has a built-in list of recent PHP security releases (reviewed November 23, 2026, covering the October PHP2Shell fixes and November 19 security releases). If the site's PHP version is older than the release with the fix, the check says so, with the date and the advisory numbers. Plain PHP builds are marked as a potential weakness. Operating-system packages (Debian, Ubuntu, Red Hat, CloudLinux) often carry the fix under the old version number, so those are marked for review instead. The latest applicable fixed release is selected first. PHP 8.6 support dates are included; unknown branches are marked Unable to verify. Impact depends on configuration and extensions. The check makes no outside requests, so the list is only as current as the plugin; it says when the list is more than 90 days old.
+Being on a supported PHP branch isn't the same as being patched. Site Inspector has a built-in list of recent PHP security releases (reviewed November 23, 2026, covering the October PHP2Shell fixes and November 19 security releases). If the site's PHP version is older than the release with the fix, the check says so, with the date and the advisory numbers. Plain PHP builds are marked as a potential weakness. Operating-system packages (Debian, Ubuntu, Red Hat, CloudLinux) often carry the fix under the old version number, so those are marked for review instead. Site Inspector shows the latest applicable fix first. PHP 8.6 support dates are included; unknown branches are marked Unable to verify. Impact depends on your configuration and extensions. The check makes no outside requests, so the list is only as current as the plugin, and it warns you when the list is more than 90 days old.
 
 = What format do the email subjects use? =
 
-Subjects use `[domain] [Site Inspector] Security Check: …`, for example `[example.com] [Site Inspector] Security Check: 2 issues need attention`. The monthly email says `Monthly Security Check`. Status and new/resolved counts remain in the subject. The preview and sent message use the current configured home URL domain, preserving subdomains and explicit ports such as localhost:8081 while omitting scheme/path, with site URL as fallback. Saved report history is unchanged.
+Subjects use `[domain] [Site Inspector] Security Check: …`, for example `[example.com] [Site Inspector] Security Check: 2 issues need attention`. The monthly email says `Monthly Security Check`. Status and new or resolved counts stay in the subject. Both the preview and the sent email use your site's home URL domain—keeping subdomains and explicit ports like `localhost:8081`, dropping the scheme and path, and falling back to the site URL if needed. Saved report history isn't changed.
 
 = Will it disable WordPress background health checks? =
 
@@ -183,7 +183,7 @@ By default nothing is deleted, so a reinstall picks up where you left off. Unins
 
 * The monitoring panel shows the next scheduled check in site time and warns when the check is overdue or missing.
 
-* Monthly email shows accepted and failed counts and reloads settings after inspection, before sending. Daily and monthly settings share recipient-ID validation.
+* Monthly email now shows accepted and failed counts and reloads its settings after the inspection finishes, right before sending. Daily and monthly settings validate recipient IDs the same way.
 
 = 2.5.1 =
 
