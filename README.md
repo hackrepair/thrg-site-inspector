@@ -48,19 +48,19 @@ Each finding says why it matters, what was observed, and what to do next, with t
 
 ## Email a report to administrators
 
-1. Open a saved report. In **Send this report to your designer or developer**, choose **Email to administrators**.
-2. Review **All administrators** and the individual recipients. The first 25 administrator accounts by display name are considered, and only those with valid email addresses are shown; available recipients are selected by default. Deselect anyone who should not receive it.
-3. Optionally add a personal note (up to 1,000 characters), review **Subject**, and choose **Send email**. A **Sending…** label indicates the request is underway.
+1. Open a saved report. Under **Send this report to your designer or developer**, choose **Email to administrators**.
+2. Check **All administrators** and the individual recipients. Site Inspector looks at the first 25 administrator accounts by display name and lists only those with valid email addresses, selected by default. Uncheck anyone who shouldn't get a copy.
+3. Add a personal note if you'd like (up to 1,000 characters), check the **Subject**, and click **Send email**. The button switches to **Sending…** while it works.
 
-Subjects use `[domain] [Site Inspector] Security Check: …`, for example `[example.com] [Site Inspector] Security Check: 2 issues need attention (1 new since last check)`. The status and change counts remain in the subject. Both subject preview and send identify the current home URL domain, including subdomains and explicit local ports; they omit the scheme and path and fall back to the site URL if needed. Existing saved reports are not rewritten.
+Subjects follow `[domain] [Site Inspector] Security Check: …`, for example `[example.com] [Site Inspector] Security Check: 2 issues need attention (1 new since last check)`. Both the preview and the sent email use your site's home URL domain—keeping subdomains and explicit local ports, dropping the scheme and path, and falling back to the site URL if needed. Saved reports aren't rewritten.
 
-The branded HTML email fills the available width and includes a plain-text alternative. It has a personal greeting, optional note, report findings and next steps, status counts, comparisons with the previous retained report, and a link to open the saved report (administrator sign-in required). Usernames are partly masked. Evidence is condensed: up to three evidence lines and eight table rows per finding, with the full saved report linked for detail. Each recipient gets a separate message; Reply-To uses the sender's valid email address.
+The branded HTML email fills the available width and includes a plain-text version. It has a personal greeting, your optional note, findings and next steps, status counts, what changed since the last saved report, and a link to open the report (administrator sign-in required). Usernames are partly masked, and evidence is trimmed to three lines and eight table rows per finding, with the full report linked for detail. Each recipient gets their own copy, and replies go to your email address.
 
-Sending requires `manage_options`, a valid nonce, a retained report, and selected current administrator accounts. Emailing a newly generated report requires history to be enabled and that report saved. After at least one message is accepted, the sender must wait one minute before another send. Feedback can report full or partial failure; acceptance for sending does not guarantee inbox delivery. WordPress uses the site's configured mail transport; SMTP configuration may be needed. Local Mailpit capture verifies local receipt, not external delivery.
+You'll need administrator access and a saved report to send (turn history on before inspecting if you want to email a new one). Once at least one message is accepted, there's a one-minute wait before sending again. WordPress shows how many messages were accepted or failed, though acceptance doesn't guarantee inbox delivery—if emails don't arrive, check your site's mail transport or an SMTP plugin.
 
 ## Monitor and report site changes
 
-Monitoring is off by default. Under Tools → Site Inspector, turn on **Monitor this site daily** to record the current administrators, plugins and themes. Each daily check lists additions since the previous inventory, including inactive plugins and themes. You can email selected administrators immediately when WordPress grants administrator access, send a daily email when additions appear, or just review changes in the dashboard. For timing, coverage and examples, see the [monitoring guide](docs/site-change-monitoring.md).
+Monitoring is off by default. Under **Tools → Site Inspector**, turn on **Monitor this site daily** to record your current administrators, plugins and themes. Each daily check lists anything added since the last inventory, including inactive plugins and themes. You can email selected administrators right away when WordPress grants administrator access, send a daily email when additions show up, or just review changes in the dashboard. For timing, coverage and examples, see the [monitoring guide](docs/site-change-monitoring.md).
 
 ## Monthly security email
 
@@ -83,15 +83,15 @@ An upstream build below a listed fix is a **Potential weakness**. An operating-s
 
 Monitoring stores the inventory, the latest 50 additions, and the latest monitoring email attempt status locally. Monitoring emails may include the administrator’s login or the name and location of an added plugin or theme. Turning monitoring off clears the inventory, its change history, and the email status.
 
-The inspection reads local settings and bounded filesystem metadata without applying fixes, making external requests, or reading file contents. Saving report history and changing Site Health Controls do write plugin settings/data. Reports are stored only in your site's database and include usernames and file names. Reports leave the site only when an administrator chooses to export or email them, or turns on the monthly email, and emails can only go to the site's own administrators. Plugin update discovery and package downloads contact GitHub independently of inspections. Those requests expose normal connection information, such as the server IP and HTTP headers; report content is not included in update requests.
+The inspection reads local settings and bounded filesystem metadata without applying fixes, making external requests, or reading file contents. Saving report history and changing Site Health Controls write plugin settings and data to your database. Reports live only in your site's database and include usernames and file names. They leave the site only when you export or email them, or turn on the monthly email, and emails can only go to the site's own administrators. Plugin updates come through WordPress.org like any other plugin, separately from inspections.
 
-It is not a malware scanner, firewall, vulnerability-feed client, or a complete replacement for every WordPress diagnostic. No overall security score is assigned, and "nothing found" applies only to the check described. Multisite registration policy is explicitly unverified.
+It isn't a malware scanner, firewall, vulnerability feed, or a replacement for every WordPress diagnostic. There's no overall security score, and "nothing found" applies only to the check described. On multisite, network-level registration settings aren't checked.
 
 ## Install
 
 In WordPress, go to **Plugins → Add New**, search for **The Hack Repair Guy's Site Inspector**, click **Install Now**, then activate it and open **Tools → Site Inspector**. You can also upload the plugin ZIP under **Plugins → Add New → Upload Plugin**, or place the `thrg-site-inspector` folder in `wp-content/plugins/`.
 
-On Site Inspector and Site Health Controls screens, other notices can be expanded with **Show**. Late notices join the panel automatically. If the panel cannot initialize, notices remain visible.
+On Site Inspector and Site Health Controls screens, other notices can be expanded with **Show**. Late notices join the panel automatically. If that script can't load, notices stay visible.
 
 The plugin lives in the `thrg-site-inspector` folder and starts from `thrg-site-inspector.php`. Updates come directly from WordPress.org. Copies installed from the older 2.5.2 GitHub release (which start from `index.php`) keep updating from this repository's [GitHub releases](https://github.com/hackrepair/thrg-site-inspector/releases "All Site Inspector releases and download files"); to move to the WordPress.org edition, deactivate and delete that copy, then install from WordPress.org. Saved reports and settings are kept unless "Delete all plugin data" is ticked.
 
@@ -119,7 +119,7 @@ Prepared for the WordPress.org plugin directory: the main file is now `thrg-site
 
 The monitoring panel shows the next scheduled check in site time and warns when the check is overdue or missing.
 
-Monthly email shows accepted and failed counts and reloads settings after inspection, before sending. Daily and monthly settings share recipient-ID validation.
+Monthly email now shows accepted and failed counts and reloads its settings after the inspection finishes, right before sending. Daily and monthly settings validate recipient IDs the same way.
 
 ### 2.5.1
 
